@@ -5,9 +5,12 @@ import listeners.TestListener;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.ITestContext;
+import org.testng.ITestResult;
 import org.testng.annotations.*;
+import steps.AccountStep;
+import steps.LoginStep;
 
 import java.util.HashMap;
 
@@ -15,11 +18,12 @@ import java.util.HashMap;
 public class BaseTest {
 
     WebDriver driver;
-
+    LoginStep loginStep;
+    AccountStep accountStep;
 
     @Parameters({"browser"})
-    @BeforeMethod(alwaysRun = true)
-    public void setup(@Optional("chrome") String browser, ITestContext iTestContext) {
+    @BeforeMethod(alwaysRun = true, description = "Настройка драйвера")
+    public void setUp(@Optional("chrome") String browser, ITestContext iTestContext) {
         if (browser.equalsIgnoreCase("chrome")) {
             ChromeOptions options = new ChromeOptions();
             HashMap<String, Object> chromePrefs = new HashMap<>();
@@ -31,17 +35,18 @@ public class BaseTest {
             options.addArguments("--disable-popup-blocking");
             options.addArguments("--disable-infobars");
             driver = new ChromeDriver(options);
-        } else if (browser.equalsIgnoreCase("edge")) {
-            driver = new EdgeDriver();
+        } else if (browser.equalsIgnoreCase("firefox")) {
+            driver = new FirefoxDriver();
         }
-
         iTestContext.setAttribute("driver", driver);
         driver.manage().window().maximize();
 
+        loginStep = new LoginStep(driver);
+        accountStep = new AccountStep(driver);
     }
 
     @AfterMethod(alwaysRun = true, description = "Закрытие браузера")
-    public void tearDown() {
+    public void tearDown(ITestResult result) {
         if (driver != null) {
             driver.quit();
         }
