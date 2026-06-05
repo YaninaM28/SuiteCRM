@@ -11,7 +11,7 @@ public class Email extends BaseWrapper{
     }
 
     public void write(String text) {
-        WebElement element =driver.findElement(By.xpath("//div[contains(@class, 'email-address-input-group')]/input[@type='email']"));
+        WebElement element = driver.findElement(By.xpath("//div[contains(@class, 'email-address-input-group')]/input[@type='email']"));
                 element.sendKeys(text);
     }
 

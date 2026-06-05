@@ -28,6 +28,10 @@ public class MainPage extends BasePage {
         return this;
     }
 
+    public boolean isSalesMenuDisplayed() {
+        return salesMenu.isDisplayed();
+    }
+
     public AccountsPage openAccounts() {
         salesMenu.click();
         accountsMenu.click();

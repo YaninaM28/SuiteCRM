@@ -15,7 +15,8 @@ public class AccountFactory {
                 FAKER.address().streetAddress(),
                 FAKER.lorem().paragraph(),
                 AccountType.INTEGRATOR.getValue(),
-                Industry.ENERGY.getValue()
+                Industry.ENERGY.getValue(),
+                FAKER.internet().emailAddress()
         );
     }
 
@@ -27,7 +28,8 @@ public class AccountFactory {
                 FAKER.address().streetAddress(),
                 FAKER.lorem().paragraph(),
                 type.getValue(),
-                industry.getValue()
+                industry.getValue(),
+                FAKER.internet().emailAddress()
         );
     }
 }
