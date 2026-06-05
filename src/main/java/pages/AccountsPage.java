@@ -1,9 +1,11 @@
 package pages;
 
+import lombok.extern.log4j.Log4j2;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
+@Log4j2
 public class AccountsPage extends BasePage {
 
     private final By createAccountBtn =
@@ -15,6 +17,7 @@ public class AccountsPage extends BasePage {
 
     @Override
     public AccountsPage open() {
+        log.info("Opening Accounts page");
         return this;
     }
 
